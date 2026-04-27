@@ -538,7 +538,7 @@ static int get_main_coin_job(struct job *job, json_t *r)
         sdsfree(commitment);
     }
 
-    pack_uint32_le(&p, &left, 0); // locktime
+    pack_uint32_le(&p, &left, job->height - 1); // locktime as per BIP 54
     job->coinbase2 = bin2hex(coinbase2, sizeof(coinbase2) - left);
 
     return 0;
@@ -650,7 +650,7 @@ static int get_main_coin_job_empty(struct job *job)
         amount = coinbasevalue - sum;
         pack_output_transaction(&p, &left, settings.main_coin_recipient, settings.main_coin_recipient_addr_type, amount);
     }
-    pack_uint32_le(&p, &left, 0); // locktime
+    pack_uint32_le(&p, &left, job->height - 1); // locktime as per BIP 54
     job->coinbase2 = bin2hex(coinbase2, sizeof(coinbase2) - left);
 
     return 0;
