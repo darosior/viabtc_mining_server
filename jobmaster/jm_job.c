@@ -466,7 +466,7 @@ static int get_main_coin_job(struct job *job, json_t *r)
     char coinbase2[1024];
     p = coinbase2;
     left = sizeof(coinbase2);
-    pack_uint32_le(&p, &left, 0xffffffffu); // input transaction sequence
+    pack_uint32_le(&p, &left, 0xfffffffeu); // input transaction sequence (BIP 54 compatible)
 
     int out_transaction_num = settings.coin_recipient_count;
     if (settings.segwit_commitment_enabled) {
@@ -595,7 +595,7 @@ static int get_main_coin_job_empty(struct job *job)
     char coinbase2[1024];
     p = coinbase2;
     left = sizeof(coinbase2);
-    pack_uint32_le(&p, &left, 0xffffffffu); // input transaction sequence
+    pack_uint32_le(&p, &left, 0xfffffffeu); // input transaction sequence (BIP 54 compatible)
 
     int out_transaction_num = settings.coin_recipient_count;
     bool has_main_reward = false;
